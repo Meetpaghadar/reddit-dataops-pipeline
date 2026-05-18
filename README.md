@@ -1,6 +1,5 @@
 # 🚀 Reddit Data Engineering Pipeline on AWS
 
-![AWS Architecture](https://via.placeholder.com/800x400.png?text=End-to-End+ETL+Pipeline)  
 *End-to-End ETL Pipeline Architecture with AWS Services*
 
 This project implements an automated data pipeline to extract, transform, and load Reddit data using Apache Airflow orchestration and AWS services. The pipeline delivers analytics-ready data to Redshift for visualization and analysis.
