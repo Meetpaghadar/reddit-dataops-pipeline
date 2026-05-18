@@ -59,9 +59,6 @@ Query editor enables analysis:
 SELECT * FROM transformed 
 WHERE title LIKE '%data stack%'
 ```
-
-## 🔍 Key Implementation Details
-
 ### 📦 AWS Services Configuration
 
 | Service       | Configuration              |
@@ -72,16 +69,7 @@ WHERE title LIKE '%data stack%'
 | Redshift      | reddit-namespace           |
 | Workgroup     | reddit-wg                  |
 
-### 🔄 Transformation Logic
 
-```python
-# Glue PySpark Transformation
-def transform_data(glueContext):
-    df = glueContext.read.format("csv").load("s3://raw/")
-    df = df.withColumn("ESS_updated", 
-        concat(col("edited"), col("spoiler"), col("stickied")))
-    return df.drop("edited", "spoiler", "stickied")
-```
 
 ## 📈 Sample Analysis Output
 **Comment Analysis**  
@@ -95,29 +83,4 @@ def transform_data(glueContext):
 | Glue Transformation | 1m 54s   | 5.86KB    |
 | Athena Query     | 472ms    | -         |
 
-## 🚀 Setup Guide
 
-```bash
-# Start Airflow cluster
-docker-compose up --detach --build
-
-# First-time setup
-aws s3api create-bucket --bucket escalar-reddit-engineering
-aws glue create-crawler --name reddit-crawler
-aws redshift create-workgroup --workgroup-name reddit-wg
-```
-
-## 💡 Key Learnings
-- Serverless AWS services reduce infrastructure management
-- Glue Crawlers automate schema discovery
-- Redshift Serverless provides cost-effective analytics
-- Airflow+Docker enables reproducible pipelines
-- Column merging significantly optimizes storage
-- Data Catalog enables cross-service metadata sharing
-
-## 📊 Future Enhancements
-- Add sentiment analysis on post titles
-- Implement error handling/re-try mechanisms
-- Add data quality checks with Great Expectations
-- Create Tableau/PowerBI dashboards
-- Expand to multiple subreddits
